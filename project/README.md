@@ -18,20 +18,21 @@ We trained and compared **8 classifiers** across 5 project phases, deliberately 
 ## Repository Structure
 
 ```
-CS4082-Machine-Learning-Project/
+project/
 │
 ├── datasets/                        # Raw dataset files (CSV / Excel)
-│   ├── Maternal_Health_Risk.csv
-│   ├── preeclampsia_factors.csv
-│   ├── preeclampsia_train.xlsx
-│   └── preeclampsia_test.xlsx
+│   ├── Maternal Health Risk Dataset.csv
+│   ├── preeclampsia.csv
+│   ├── train_dataset.xlsx
+│   └── test_dataset.xlsx
 │
 ├── notebooks/                       # Jupyter notebooks, one per phase
-│   ├── Phase2_EDA_Preprocessing.ipynb
-│   ├── Phase3_Baseline_Models.ipynb
-│   ├── Phase4_Model_Improvement.ipynb
-│   └── Phase5_Evaluation.ipynb
+│   ├── ML_Project_Phase2.ipynb
+│   ├── ML_Project_Phase3.ipynb
+│   ├── ML_Project_Phase4.ipynb
+│   └── ML_Project_Phase5.ipynb
 │
+├── Machine_Learning_Report.pdf      # Final project report
 ├── requirements.txt
 └── README.md
 ```
@@ -46,7 +47,7 @@ CS4082-Machine-Learning-Project/
 | Factors for Preeclampsia | 400 | 25 | Binary (hypertension) | Label noise (5%) |
 | Preeclampsia in Pregnant Women | 162 train / 41 test | 13 | 3-class risk | Feature drift on Systolic BP |
 
-Download datasets from Kaggle and place them in the `datasets/` folder before running notebooks.
+The dataset files are included in the `datasets/` folder (originally from Kaggle).
 
 ---
 
@@ -54,8 +55,8 @@ Download datasets from Kaggle and place them in the `datasets/` folder before ru
 
 ```bash
 # 1. Clone
-git clone https://github.com/DanaMounayer/CS4082-Machine-Learning-Project.git
-cd CS4082-Machine-Learning-Project
+git clone https://github.com/DanaMounayer/CS4082-Machine-Learning-Labs.git
+cd CS4082-Machine-Learning-Labs/project
 
 # 2. Create virtual environment
 python -m venv venv
@@ -77,10 +78,10 @@ Run notebooks in order — each phase builds on the previous one.
 
 | Notebook | What it does |
 |---|---|
-| `Phase2_EDA_Preprocessing.ipynb` | Data exploration, cleaning, adversarial condition setup |
-| `Phase3_Baseline_Models.ipynb` | Train 8 classifiers, cross-validation, ROC curves |
-| `Phase4_Model_Improvement.ipynb` | Hyperparameter tuning, feature selection, ensembles |
-| `Phase5_Evaluation.ipynb` | Final test evaluation, feature importance, limitations |
+| [`ML_Project_Phase2.ipynb`](notebooks/ML_Project_Phase2.ipynb) | Data exploration, cleaning, adversarial condition setup |
+| [`ML_Project_Phase3.ipynb`](notebooks/ML_Project_Phase3.ipynb) | Train 8 classifiers, cross-validation, ROC curves |
+| [`ML_Project_Phase4.ipynb`](notebooks/ML_Project_Phase4.ipynb) | Hyperparameter tuning, feature selection, ensembles |
+| [`ML_Project_Phase5.ipynb`](notebooks/ML_Project_Phase5.ipynb) | Final test evaluation, feature importance, limitations |
 
 ---
 
@@ -91,6 +92,8 @@ Logistic Regression · Decision Tree · Random Forest · SVM · KNN · Naive Bay
 ---
 
 ## Key Results
+
+The full write-up is in the [project report](Machine_Learning_Report.pdf).
 
 | Dataset | Adversarial Condition | Best Model | Accuracy | F1 | AUC |
 |---|---|---|---|---|---|
